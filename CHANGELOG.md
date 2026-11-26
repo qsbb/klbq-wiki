@@ -1,5 +1,18 @@
 # 更新日志
 
+## 1.17.2
+
+适配 dakanu 站点 2026-11-27 的封神榜接口改动。
+
+- **封神榜字段精简**：上游去掉了 `maskedNick` / `maskedId` / `announcementTitle` / `publishedAt` / `confidence`，只保留 `playerId` / `nickname` / `avatarId` / `level` / `segment`。新版前端自己也只用这几个字段。
+  - 卡片改为直接显示 `nickname` 与 `playerId`（上游不再打码）
+  - 删掉空的「公告」列（日期与公告标题都没有了）
+  - 提示语从「按站点规则打码」改为「名单来自官方安全巡查公告」
+- **榜单总量变化**：封神榜 `total` 从 10,477 降到 584，是站点侧数据口径调整，不是我们漏数据。`query` 参数仍被忽略，本地翻页筛选逻辑不变。
+- **站点前端更新**：bundle 哈希全换，且新增 `/api/match-detail/{roomId}` 作为 `/api/match/{roomId}` 的别名；实测两者返回一致，本插件不用改。
+
+验证：端到端 11/11，封神榜卡片实图核对（12 行正常显示，无空列）。
+
 ## 1.17.1
 
 ### Bug 修复

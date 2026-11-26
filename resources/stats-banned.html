@@ -23,8 +23,6 @@ td.name{width:190px;color:#ddd;font-weight:600;overflow:hidden;text-overflow:ell
 td.tier{width:110px;font-size:11px;font-weight:700;white-space:nowrap}
 td.num{width:60px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:16px}
 th.num{text-align:right;padding-right:16px}
-td.date{color:#9a9aa0;font-size:11px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.date-sub{display:block;color:#4a4a52;font-size:9px;font-weight:400;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .empty{padding:28px 0;text-align:center;color:#555;font-size:13px}
 .tip{margin:12px 28px 16px;padding:8px 12px;border-radius:6px;background:#16161a;border:1px solid #26262a;color:#777;font-size:12px;line-height:1.5}
 .tip:empty{display:none}
@@ -41,14 +39,13 @@ td.date{color:#9a9aa0;font-size:11px;white-space:nowrap;font-variant-numeric:tab
   <div class="body">
     {{if rows.length}}
     <table>
-      <tr><th>#</th><th>玩家</th><th>段位</th><th class="num">等级</th><th>公告</th></tr>
+      <tr><th>#</th><th>玩家</th><th>段位</th><th class="num">等级</th></tr>
       {{each rows}}
       <tr>
         <td class="pos">{{$index + 1}}</td>
         <td class="name">{{$value.name}}<span class="name-sub">ID {{$value.id}}</span></td>
         <td class="tier" {{if $value.tier}}style="color:{{$value.tierColor}}"{{/if}}>{{$value.tier || '—'}}</td>
         <td class="num">{{$value.level}}</td>
-        <td class="date">{{$value.date}}<span class="date-sub">{{$value.source}}</span></td>
       </tr>
       {{/each}}
     </table>

@@ -1299,7 +1299,7 @@ export class KlbqWikiPlugin extends plugin {
         card.rows.forEach((item, index) => {
           const tierPart = item.tier ? ` ${item.tier}` : ''
           lines.push(
-            `${index + 1}. ${item.name}（ID ${item.id}）${tierPart} Lv.${item.level}  ${item.date}`
+            `${index + 1}. ${item.name}（ID ${item.id}）${tierPart} Lv.${item.level}`
           )
         })
       } else {

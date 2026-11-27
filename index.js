@@ -1352,6 +1352,17 @@ export class KlbqWikiPlugin extends plugin {
         case 'timeout':
           message = '查询超时了。站点上游响应较慢，稍后重试通常就好了。'
           break
+        case 'ip_banned':
+          message = [
+            '战绩站点拒绝了本机器人的服务器 IP，查询暂时不可用。',
+            '',
+            '这不是指令问题：站点对频繁访问的出口 IP 会做封禁，同一指令在自己电脑浏览器里能查、机器人这边查不了，就是这个原因。',
+            '',
+            '处理方式：',
+            '· 让机器人换一个出口 IP（代理/NAT 出口），或联系 dakanu 站方解除',
+            '· 期间可以改用自建的 klbq-player-api 数据源',
+          ].join('\n')
+          break
         case 'network':
           message = '连不上战绩站点，请检查网络或稍后重试。'
           break
